@@ -16,7 +16,7 @@ class NodesController extends Controller
         $nodeId = $this->request->post('nodeId');
         $title = $this->request->post('title');
         $parent = $this->request->post('parent');
-        if (!isset($nodeId) || !isset($title) || !isset($parent)) {
+        if (!isset($nodeId, $title, $parent)) {
             $this->response->statusCode = 422; // unprocessable content
             return $this->asJson([
                 "success" => false,
@@ -26,6 +26,12 @@ class NodesController extends Controller
 
 
         $node = Navigation::$plugin->getNodes()->getNodeById($nodeId);
+        if (!$node) {
+            return $this->asJson([
+                "success" => false,
+                "message" => "No node found"
+            ]);
+        }
 
         if ($parent === $node->id) {
             $this->response->statusCode = 500;
@@ -44,12 +50,12 @@ class NodesController extends Controller
                 "success" => false,
                 "message" => "Couldn't save node"
             ]);
-        } else {
-            Craft::$app->session->setSuccess("Saved node");
-            return $this->asJson([
-                "success" => true
-            ]);
         }
+
+        Craft::$app->session->setSuccess("Saved node");
+        return $this->asJson([
+            "success" => true
+        ]);
     }
 
     public function actionDeleteNode()
@@ -58,15 +64,22 @@ class NodesController extends Controller
         $siteId = $this->request->post('siteId');
 
         $node = Navigation::$plugin->getNodes()->getNodeById($nodeId, $siteId);
+        if (!$node) {
+            return $this->asJson([
+                "success" => false,
+                "message" => "No node found"
+            ]);
+        }
+
         if (!Craft::$app->elements->deleteElement($node)) {
             return $this->asJson([
                 "success" => false,
                 "message" => "Couldn't delete node"
             ]);
-        } else {
-            return $this->asJson([
-                "success" => true
-            ]);
         }
+
+        return $this->asJson([
+            "success" => true
+        ]);
     }
 }

@@ -91,7 +91,6 @@ class EntryNavigation extends Plugin
 
     private function _stripBodyTag(string $html): string
     {
-        $html = str_replace("<body>", "", $html);
-        return str_replace("</body>", "", $html);
+        return str_replace(array("<body>", "</body>"), "", $html);
     }
 }

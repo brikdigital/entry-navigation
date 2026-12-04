@@ -4,7 +4,7 @@ $('.navigation-element-sidebar button[id="saveButton"]').click(function (e) {
     e.preventDefault();
 
     // excuse the mess
-    // TODO(lexisother): Figure out a more jQuery:tm: Agnostic method for this
+    // TODO: Figure out a more jQuery:tm: Agnostic method for this
     const nodeId = $(this).parents("[data-id]").attr("data-id");
     const title = $(this).parent().parent().parent().find("#nodeTitle").val();
     const parent = $(this).parent().parent().parent().find('#parent').val();

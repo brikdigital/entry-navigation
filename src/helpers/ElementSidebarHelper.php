@@ -15,7 +15,7 @@ use verbb\navigation\Navigation;
 
 class ElementSidebarHelper
 {
-    public const ELIGIBLE_ELEMENT_TYPES = [
+    public const array ELIGIBLE_ELEMENT_TYPES = [
         Entry::class
     ];
 
@@ -44,7 +44,7 @@ class ElementSidebarHelper
     private static function renderSidebarInnerHtml(Element $element): string
     {
 //        $navs = Navigation::$plugin->getNavs()->getAllNavs();
-        $navs = Navigation::$plugin->getNavs()->getEditableNavsForSite($element->site);
+        $navs = Navigation::$plugin->getMenus()->getEditableMenusForSite($element->site);
         $optionsByNav = [];
         $crumbs = self::getElementBreadcrumbs($element->canonicalId, $element->site);
 
@@ -64,7 +64,7 @@ class ElementSidebarHelper
     public static function getElementBreadcrumbs(int $id, Site $site): array
     {
         /** @var Nav[] $navs */
-        $navs = Navigation::$plugin->getNavs()->getEditableNavsForSite($site);
+        $navs = Navigation::$plugin->getMenus()->getEditableMenusForSite($site);
         /** @var Node[] $nodes */
         $nodes = [];
 
@@ -81,7 +81,7 @@ class ElementSidebarHelper
 
         foreach ($nodes as $navId => $nodeList) {
             foreach ($nodeList as $i => $node) {
-                $nav = Navigation::$plugin->getNavs()->getNavById($node->navId);
+                $nav = Navigation::$plugin->getMenus()->getMenuById($node->navId);
                 self::pushNodesToCrumbs($node, $nav, $i);
             }
         }

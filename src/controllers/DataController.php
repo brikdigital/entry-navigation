@@ -14,7 +14,7 @@ class DataController extends Controller
         $this->requirePostRequest();
 
         $navId = $this->request->post('navId');
-        $nav = Navigation::$plugin->getNavs()->getNavById($navId);
+        $nav = Navigation::$plugin->getMenus()->getMenuById($navId);
         $nodes = Navigation::$plugin->getNodes()->getNodesForNav($navId);
 
         return $this->asJson([
